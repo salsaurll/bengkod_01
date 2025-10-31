@@ -22,8 +22,8 @@ class User extends Authenticatable
         'alamat',
         'no_ktp',
         'no_hp',
-        'no_rm',
-        'role',
+        'no_rm', // role dokter tidak pakai ini
+        'role', // admin,pasien,dokter
         'id_poli',
         'email',
         'password',
@@ -56,6 +56,6 @@ class User extends Authenticatable
     }
 
     public function jadwalPeriksas(){
-        return $this->hasMany(JadwalPeriksa::class, '');
+        return $this->hasMany(JadwalPeriksa::class, 'id_dokter');
     }
 }
