@@ -22,4 +22,15 @@ class JadwalPeriksa extends Model
     public function daftarPolis(){
         return $this->hasMany(DaftarPoli::class, 'id_jadwal');
     }
+
+    public function getJamMulaiAttribute($value)
+    {
+        return date('H:i', strtotime($value));
+    }
+
+    public function getJamSelesaiAttribute($value)
+    {
+        return date('H:i', strtotime($value));
+    }
+
 }

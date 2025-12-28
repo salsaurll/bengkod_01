@@ -10,9 +10,14 @@ class DetailPeriksa extends Model
 
     protected $fillable = [
         'id_periksa',
-        'id_obat'
+        'id_obat',
+        'qty',
     ];
 
+    protected $casts = [
+        'qty' => 'integer',
+    ];
+    
     public function periksa(){
         return $this->belongsTo(Periksa::class, 'id_periksa');
     }

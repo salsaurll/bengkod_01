@@ -30,7 +30,7 @@ class PasienController extends Controller
             'password' => 'required|string|min:6',
         ]);
 
-        User::create([
+        $user = User::create([
             'nama' => $request->nama,
             'alamat' => $request->alamat,
             'no_ktp' => $request->no_ktp,
@@ -40,7 +40,16 @@ class PasienController extends Controller
             'role' => 'pasien',
         ]);
 
-        return redirect()->route('pasien.index')->with('message', 'Data Pasien berhasil di Tambah>')->with('type', 'success');
+        $yearMonth = now()->format('Ym'); 
+        $lastUser = User::where('no_rm', 'like', $yearMonth.'-%')
+                        ->orderBy('no_rm', 'desc')
+                        ->first();
+
+        $seq = $lastUser ? ((int)substr($lastUser->no_rm, 7)) + 1 : 1; 
+        $user->no_rm = $yearMonth . '-' . str_pad($seq, 3, '0', STR_PAD_LEFT);
+        $user->save();
+
+        return redirect()->route('pasien.index')->with('message', 'Data Pasien berhasil di Tambah')->with('type', 'success');
     }
 
     public function edit(User $pasien)

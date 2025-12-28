@@ -24,7 +24,8 @@
                                 <th>Nama Obat</th>
                                 <th>Kemasan</th>
                                 <th>Harga</th>
-                                <th style="width: 150px;">Aksi</th>
+                                <th>Stok</th>
+                                <th style="width: 200px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -34,6 +35,14 @@
                                 <td>{{ $obat->kemasan }}</td>
                                 <td>{{ 'Rp ' . number_format($obat->harga, 0, ',', '.') }}</td>
                                 <td>
+                                    @if ($obat->stok <= $obat->stok_minimum)
+                                        <span class="badge bg-danger">{{ $obat->stok }} (Menipis)</span>
+                                    @else
+                                        <span class="badge bg-success">{{ $obat->stok }}</span>
+                                    @endif
+                                </td>
+
+                                <!-- <td>
                                     <a href="{{ route('obat.edit', $obat->id) }}" class="btn btn-sm btn-warning">
                                         <i class="fas fa-edit"></i>Edit
                                     </a>
@@ -44,7 +53,29 @@
                                             <i class="fas fa-trash"></i> Hapus
                                         </button>
                                     </form>
-                                </td>
+                                </td> -->
+
+                                <td>
+                                <a href="{{ route('obat.addStok', $obat->id) }}" class="btn btn-sm btn-success mb-1">
+                                    <i class="fas fa-plus" ></i> Tambah Stok
+                                </a>
+                                <a href="{{ route('obat.reduceStok', $obat->id) }}" class="btn btn-sm btn-danger mb-1">
+                                    <i class="fas fa-minus"></i> Kurangi Stok
+                                </a>
+
+                                <a href="{{ route('obat.edit', $obat->id) }}" class="btn btn-sm btn-warning mb-1">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+
+                                <form action="{{ route('obat.destroy', $obat->id) }}" method="POST" style="display: inline-block;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-sm btn-danger mb-1" onclick="return confirm('Yakin ingin menghapus Data Obat ini ?')">
+                                        <i class="fas fa-trash"></i> Hapus
+                                    </button>
+                                </form>
+                            </td>
+
                             </tr>
                             @empty
                             <tr>

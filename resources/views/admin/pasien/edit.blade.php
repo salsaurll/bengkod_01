@@ -12,6 +12,12 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
+                                        <label for="no_rm" class="form-label">Nomor Rekam Medis</label>
+                                        <input type="text" class="form-control" id="no_rm" name="no_rm"
+                                            value="{{ old('no_rm', $pasien->no_rm) }}" disabled>
+                                    </div>
+
+                                    <div class="form-group mb-3">
                                         <label for="nama" class="form-label">Nama pasien <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" class="form-control @error('nama') is-invalid @enderror"
